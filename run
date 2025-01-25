@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$root:$root/../rift:$root/../parallax:$root/../strata${PYTHONPATH:+:$PYTHONPATH}"
+exec "${PYTHON:-python3}" -m abyss "$@"
