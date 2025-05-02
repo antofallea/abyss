@@ -12,3 +12,6 @@ dependencies = ["rift-worlds>=0.1,<0.2","parallax-probes>=0.1,<0.2","strata-obse
 
 [tool.setuptools]
 packages = ["abyss"]
+
+[project.scripts]
+abyss = "abyss.__main__:main"
