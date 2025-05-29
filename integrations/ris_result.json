@@ -1,0 +1,58 @@
+{
+  "candidate": {
+    "nodes": [
+      0,
+      1
+    ],
+    "type": "vehicle",
+    "cosine": 1.0
+  },
+  "before": {
+    "status": "split",
+    "worlds": 10,
+    "yes": 2,
+    "no": 8,
+    "distance": 2,
+    "changes": [
+      "same",
+      "serial"
+    ],
+    "witnesses": {
+      "yes": {
+        "same": true,
+        "serial": true,
+        "apart": false,
+        "colour": true,
+        "cargo": false
+      },
+      "no": {
+        "same": false,
+        "serial": false,
+        "apart": false,
+        "colour": true,
+        "cargo": false
+      }
+    }
+  },
+  "after": {
+    "status": "false",
+    "worlds": 4,
+    "yes": 0,
+    "no": 4,
+    "core": [
+      "position",
+      "@1"
+    ],
+    "witnesses": {
+      "yes": null,
+      "no": {
+        "same": false,
+        "serial": false,
+        "apart": true,
+        "colour": false,
+        "cargo": false
+      }
+    }
+  },
+  "aliases": {}
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Tracce gemelle",
+  "context": "Due tracce condividono la stessa boa e lo stesso canale. Nel registro della missione, ogni veicolo ha un solo numero di serie permanente.",
+  "budget": 4,
+  "atoms": [
+    "same",
+    "serial",
+    "apart",
+    "colour",
+    "cargo"
+  ],
+  "rules": {
+    "register": {
+      "iff": [
+        "same",
+        "serial"
+      ]
+    },
+    "position": {
+      "implies": [
+        "apart",
+        {
+          "not": "same"
+        }
+      ]
+    },
+    "paint": {
+      "implies": [
+        "same",
+        "colour"
+      ]
+    }
+  },
+  "questions": {
+    "duplicate": "same",
+    "sample": "cargo",
+    "possible": {
+      "not": {
+        "all": [
+          "same",
+          "apart"
+        ]
+      }
+    }
+  },
+  "probes": {
+    "serial": {
+      "cost": 4,
+      "expr": "serial",
+      "prompt": "I numeri di serie coincidono?"
+    },
+    "apart": {
+      "cost": 1,
+      "expr": "apart",
+      "prompt": "Nello stesso istante le tracce sono in punti distinti?"
+    },
+    "colour": {
+      "cost": 1,
+      "expr": "colour",
+      "prompt": "Le livree coincidono?"
+    }
+  },
+  "labels": {
+    "atoms": {
+      "same": "Stesso veicolo",
+      "serial": "Stesso numero di serie",
+      "apart": "Posizioni simultanee distinte",
+      "colour": "Stessa livrea",
+      "cargo": "Campione a bordo"
+    },
+    "questions": {
+      "duplicate": "Le tracce appartengono allo stesso veicolo?",
+      "sample": "La prima traccia trasporta un campione?",
+      "possible": "Possiamo escludere un veicolo in due punti allo stesso istante?"
+    },
+    "rules": {
+      "register": "Matricola unica per veicolo",
+      "position": "Posizione unica per istante",
+      "paint": "Livrea invariata durante la missione"
+    },
+    "probes": {
+      "serial": "Numero di serie",
+      "apart": "Posizione",
+      "colour": "Livrea"
+    }
+  }
+}
