@@ -21,3 +21,25 @@ def identity_case(graph, left, right, template):
     intro = f"RIS #{left} / #{right} · coseno {pair['cosine']:.4f}. "
     data = {**template, "context": intro + template.get("context", "")}
     return Case(data), pair
+
+def chronoweave_recall(session, revision, query, *, limit=5, now=None):
+    """Build a temporal view over active observations at one STRATA revision."""
+    import time
+    from datetime import datetime
+
+    from chronoweave import ChronoWeave, hash_text_embedding
+
+    if type(limit) is not int or not 1 <= limit <= 64:
+        raise ValueError("limit must be between 1 and 64")
+    index = ChronoWeave(512, backend="flat")
+    for event in session.log.active(revision):
+        probe = session.case.probes[event.probe]
+        text = f"{probe.prompt or probe.name} {'Sì' if event.answer else 'No'} · {event.source}"
+        index.upsert(f"@{event.revision}", hash_text_embedding(text, 512),
+                     timestamp=datetime.fromisoformat(event.recorded).timestamp(),
+                     payload={"text": text}, source_id=event.source,
+                     source_group=event.source, support=1.0)
+    hits = index.query(hash_text_embedding(query, 512),
+                       now=time.time() if now is None else now, k=limit)
+    return [{"ref": hit.key, "text": hit.payload["text"], "score": round(hit.score, 7),
+             "recency": round(hit.recency, 7)} for hit in hits]
