@@ -1,0 +1,62 @@
+{
+  "ris": {
+    "nodes": [
+      0,
+      1
+    ],
+    "type": "vehicle",
+    "cosine": 1.0
+  },
+  "plan_before": {
+    "status": "ask",
+    "worlds": 10,
+    "worst": 4,
+    "probe": "serial",
+    "cost": 4,
+    "prompt": "I numeri di serie coincidono?"
+  },
+  "decision": {
+    "status": "false",
+    "worlds": 4,
+    "yes": 0,
+    "no": 4,
+    "core": [
+      "position",
+      "@1"
+    ],
+    "witnesses": {
+      "yes": null,
+      "no": {
+        "same": false,
+        "serial": false,
+        "apart": true,
+        "colour": false,
+        "cargo": false
+      }
+    }
+  },
+  "chronoweave": [
+    {
+      "ref": "@1",
+      "text": "Nello stesso istante le tracce sono in punti distinti? Sì · simulated sonar",
+      "score": 0.5093789,
+      "recency": 0.9417645
+    }
+  ],
+  "nexus_preflight": {
+    "route": "swift",
+    "backend": "demo",
+    "task": "general",
+    "output_format": "text",
+    "quality_prior": 0.76,
+    "estimated_usd": 0.00017525,
+    "expected_ms": 80,
+    "context_before": 26,
+    "context_after": 50,
+    "memory_keys": [],
+    "cache": "off",
+    "calls": 1,
+    "estimated_input": 189
+  },
+  "model_calls_executed": 0
+}

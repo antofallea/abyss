@@ -43,3 +43,17 @@ def chronoweave_recall(session, revision, query, *, limit=5, now=None):
                        now=time.time() if now is None else now, k=limit)
     return [{"ref": hit.key, "text": hit.payload["text"], "score": round(hit.score, 7),
              "recency": round(hit.recency, 7)} for hit in hits]
+
+def nexus_preflight(engine, report, hits, *, budget_usd=0.01):
+    """Plan a local explanation using real NEXUS routing without invoking a model."""
+    import json
+    from nexus_ai.schema import Chat
+
+    summary = {k: report[k] for k in ("case", "question", "answer", "policy")}
+    request = Chat.model_validate({
+        "messages": [{"role": "user", "content": "Spiega il risultato di ABYSS. "
+                      + json.dumps(summary, ensure_ascii=False)}],
+        "nexus": {"local_only": True, "quality": 0.75, "budget_usd": budget_usd,
+                  "context": [item["text"] for item in hits]},
+    })
+    return engine.plan(request).info
