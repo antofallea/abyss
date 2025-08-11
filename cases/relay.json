@@ -1,0 +1,85 @@
+{
+  "title": "Ultimo ponte",
+  "context": "Due relè sottomarini usano la stessa linea elettrica. Se manca corrente, la trasmissione si ferma anche con entrambi i relè operativi.",
+  "budget": 4,
+  "atoms": [
+    "energy",
+    "west",
+    "east",
+    "storm"
+  ],
+  "rules": {
+    "damage": {
+      "implies": [
+        "storm",
+        {
+          "not": "west"
+        }
+      ]
+    }
+  },
+  "questions": {
+    "arrive": {
+      "all": [
+        "energy",
+        {
+          "any": [
+            "west",
+            "east"
+          ]
+        }
+      ]
+    },
+    "backup": {
+      "all": [
+        "west",
+        "east"
+      ]
+    },
+    "exposed": "storm"
+  },
+  "probes": {
+    "bus": {
+      "cost": 2,
+      "expr": "energy",
+      "prompt": "La linea è alimentata?"
+    },
+    "west": {
+      "cost": 1,
+      "expr": "west",
+      "prompt": "Il relè a ovest è operativo?"
+    },
+    "east": {
+      "cost": 1,
+      "expr": "east",
+      "prompt": "Il relè a est è operativo?"
+    },
+    "sea": {
+      "cost": 1,
+      "expr": "storm",
+      "prompt": "È in corso una tempesta sul fondale?"
+    }
+  },
+  "labels": {
+    "atoms": {
+      "energy": "Linea alimentata",
+      "west": "Ovest operativo",
+      "east": "Est operativo",
+      "storm": "Tempesta"
+    },
+    "questions": {
+      "arrive": "Il messaggio raggiungerà la superficie?",
+      "backup": "Sono operativi entrambi i relè?",
+      "exposed": "È in corso una tempesta?"
+    },
+    "rules": {
+      "damage": "La tempesta interrompe il relè ovest"
+    },
+    "probes": {
+      "bus": "Alimentazione",
+      "west": "Relè ovest",
+      "east": "Relè est",
+      "sea": "Meteo"
+    }
+  }
+}
