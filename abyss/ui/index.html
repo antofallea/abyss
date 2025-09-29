@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Esplora ipotesi alternative e scopri quale osservazione può cambiare una risposta.">
+  <title>ABYSS · Laboratorio di scenari</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="brand">
+        <svg viewBox="0 0 42 38" width="38" height="36" fill="none" stroke="currentColor"
+             stroke-linejoin="round" stroke-width="2.7" aria-hidden="true">
+          <path d="M3 9 21 34 39 9M9 5l12 17L33 5M16 3l5 7 5-7"/>
+        </svg>ABYSS
+      </div>
+      <nav id="missions" aria-label="Caso di studio"></nav>
+      <button id="save" class="outline">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/>
+        </svg>Esporta JSON
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript>Attiva JavaScript per esplorare gli scenari offline.</noscript>
+    <div class="lead">
+      <div>
+        <div class="eyebrow"><span id="caseNo"></span><span class="line"></span>
+          <label class="picker">Cambia domanda <span aria-hidden="true">⌄</span>
+            <select id="question" aria-label="Cambia domanda"></select>
+          </label>
+        </div>
+        <h1 id="title"></h1>
+        <p id="context"></p>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </div>
+    <div class="columns">
+      <div class="space card">
+        <div class="cardTop">
+          <div>
+            <div class="tag">Scenari compatibili</div>
+            <div class="metric" id="count"></div>
+          </div>
+          <div id="legend"></div>
+        </div>
+        <div class="map">
+          <svg id="sea" viewBox="0 0 630 380" role="group" aria-label="Mappa degli scenari">
+            <defs>
+              <radialGradient id="depth">
+                <stop offset="0" stop-color="#10444f" stop-opacity=".85"/>
+                <stop offset=".6" stop-color="#0b2f3e" stop-opacity=".48"/>
+                <stop offset="1" stop-color="#09232f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="315" y1="190" x2="490" y2="104">
+                <stop stop-color="#79e8cf" stop-opacity=".24"/>
+                <stop offset="1" stop-color="#41c9bc" stop-opacity="0"/>
+              </linearGradient>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r=".75" fill="#49839a" opacity=".42"/>
+              </pattern>
+            </defs>
+            <rect width="630" height="380" fill="url(#grid)"/>
+            <g id="terrain"></g>
+            <circle cx="315" cy="190" r="220" fill="url(#depth)"/>
+            <g id="dial"></g>
+            <path class="sweep" d="M315 190 489 130A184 184 0 0 0 375 16Z" fill="url(#wave)"/>
+            <g id="points"></g>
+          </svg>
+          <div id="empty" hidden>Nessuno scenario soddisfa tutte le osservazioni.</div>
+        </div>
+        <div id="detail" class="mapNote" aria-live="polite"></div>
+      </div>
+      <aside class="card controls">
+        <div class="budget">
+          <div class="section"><h2>Budget di verifica</h2><strong id="balance"></strong></div>
+          <input type="range" min="0" step="1" id="limit" aria-label="Budget totale in crediti">
+          <div class="sub" id="expense"></div>
+        </div>
+        <section id="advice" class="advice" aria-live="polite"></section>
+        <section class="probes">
+          <div class="section">
+            <h2>Simula osservazioni</h2>
+            <button type="button" class="help" id="how" aria-expanded="false" aria-controls="hint">?</button>
+          </div>
+          <p id="hint" hidden>Imposta un esito con Sì o No. Ripeti il clic per toglierlo. Puoi provare anche scelte fuori budget. Il costo simulato include solo le letture attive.</p>
+          <div id="probes"></div>
+        </section>
+      </aside>
+    </div>
+    <div class="history">
+      <div class="actions">
+        <button id="back" class="outline" aria-label="Annulla ultima simulazione">↶ Annulla</button>
+        <button id="forward" class="outline" aria-label="Ripeti simulazione">↷ Ripeti</button>
+      </div>
+      <div id="log" class="sub"></div>
+      <button id="clear" class="link">Ricomincia</button>
+    </div>
+    <section class="card analysis">
+      <div>
+        <div class="tag">Analisi · RIFT</div>
+        <h2 id="comparison"></h2>
+        <p id="why"></p>
+      </div>
+      <div id="table"></div>
+    </section>
+    <footer>
+      <span>ABYSS &nbsp;/&nbsp; 0.1 &nbsp;·&nbsp; Laboratorio offline</span>
+      <span>Scenari simulati &nbsp;·&nbsp; I conteggi non sono probabilità</span>
+    </footer>
+  </main>
+  <script type="application/json" id="models">/*DATA*/</script>
+  <script>/*SESSION*/</script>
+  <script>/*APP*/</script>
+</body>
+</html>
