@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONPATH="../rift:../parallax:../strata${PYTHONPATH:+:$PYTHONPATH}"
+exec "${PYTHON:-python3}" -m abyss.export cases/echo.json cases/twins.json cases/relay.json --out demo/index.html
