@@ -15,3 +15,6 @@ packages = ["abyss"]
 
 [project.scripts]
 abyss = "abyss.__main__:main"
+
+[tool.setuptools.package-data]
+abyss = ["ui/*.css", "ui/*.html", "ui/*.js"]
