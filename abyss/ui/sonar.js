@@ -43,7 +43,7 @@ function background() {
     }
   }
   shape(dial, "path", {d:"M306 190h18 M315 181v18",stroke:"#73dcca","stroke-width":1.6});
-  for (const [x,y,text] of [[37,42,"N  0°"],[549,42,"090°"],[37,344,"270°"],[549,344,"S 180°"]]) {
+  for (const [x,y,text] of [[90,42,"N  0°"],[514,42,"090°"],[90,344,"270°"],[514,344,"S 180°"]]) {
     shape(dial,"text",{x,y},text);
   }
 }

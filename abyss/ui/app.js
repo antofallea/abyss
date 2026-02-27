@@ -71,7 +71,7 @@ function advice() {
 }
 
 function controls() {
-  $("balance").textContent = credits(dive.remaining) + " residui";
+  $("balance").textContent = credits(dive.remaining) + (dive.remaining===1?" residuo":" residui");
   const extra = dive.spent > dive.limit ? " · fuori budget" :
     (dive.result.next==="ask" ? " · piano ≤ " + dive.result.worst : "");
   $("expense").textContent = "Costo " + dive.spent + " su " + dive.limit + extra;
