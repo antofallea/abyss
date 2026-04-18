@@ -3,10 +3,11 @@ import json
 import sqlite3
 from pathlib import Path
 
-from rift import LimitExceeded
+from rift import LimitExceeded, loads
 from strata import StaleRevision
 
 from . import Case, Session
+from .replay import replay
 
 
 def parser():
@@ -25,6 +26,8 @@ def parser():
     ask.add_argument("--at", type=int)
     ask.add_argument("--budget", type=int)
     ask.add_argument("--tree", action="store_true")
+    check = action("replay", "verify a workbench export in an isolated session")
+    check.add_argument("snapshot", type=Path)
     observe = action("observe", "record an external measurement")
     observe.add_argument("probe")
     observe.add_argument("answer", choices=("yes", "no"))
@@ -45,6 +48,8 @@ def parser():
 
 
 def run(args):
+    if args.action == "replay":
+        return replay(Case.load(args.case), loads(args.snapshot.read_text("utf-8")))
     if args.action != "ask" and not args.db:
         raise ValueError("use --db FILE for persistent history")
     case = Case.load(args.case)
