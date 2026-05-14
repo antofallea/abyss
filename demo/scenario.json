@@ -1,0 +1,15 @@
+{
+  "model": "fdff5a901e766d07186851cfc2bffeaccffaa9a1b82587703bfdd3458ce95dc6",
+  "question": "archive",
+  "budget": 3,
+  "observations": [
+    {
+      "probe": "ping",
+      "answer": false
+    },
+    {
+      "probe": "disk_n",
+      "answer": true
+    }
+  ]
+}
