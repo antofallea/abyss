@@ -1,11 +1,11 @@
 """Round-trip the live stdio server with the optional official MCP client."""
 
 import asyncio
+import os
 import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-import os
 
 
 async def main():

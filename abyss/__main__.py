@@ -28,6 +28,7 @@ def parser():
     ask.add_argument("--tree", action="store_true")
     check = action("replay", "verify a workbench export in an isolated session")
     check.add_argument("snapshot", type=Path)
+    action("mcp", "serve this case as read-only MCP tools on stdio")
     observe = action("observe", "record an external measurement")
     observe.add_argument("probe")
     observe.add_argument("answer", choices=("yes", "no"))
@@ -74,6 +75,10 @@ def main():
     cli = parser()
     args = cli.parse_args()
     try:
+        if args.action == "mcp":
+            from .server import serve
+            serve(args.case.read_text("utf-8"))
+            return
         result = run(args)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (ValueError, KeyError, OSError, LimitExceeded, StaleRevision, sqlite3.Error,
