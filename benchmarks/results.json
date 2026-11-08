@@ -1,0 +1,80 @@
+{
+  "echo": [
+    {
+      "question": "archive",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 3,
+      "cheapest_fixed": 5,
+      "initial": "ask"
+    },
+    {
+      "question": "single",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 0,
+      "cheapest_fixed": 0,
+      "initial": "true"
+    },
+    {
+      "question": "signal",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 0,
+      "cheapest_fixed": 0,
+      "initial": "true"
+    }
+  ],
+  "relay": [
+    {
+      "question": "arrive",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 4,
+      "cheapest_fixed": 4,
+      "initial": "ask"
+    },
+    {
+      "question": "backup",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 2,
+      "cheapest_fixed": 2,
+      "initial": "ask"
+    },
+    {
+      "question": "exposed",
+      "worlds": 12,
+      "resolved": 12,
+      "worst_adaptive": 1,
+      "cheapest_fixed": 1,
+      "initial": "ask"
+    }
+  ],
+  "twins": [
+    {
+      "question": "duplicate",
+      "worlds": 10,
+      "resolved": 10,
+      "worst_adaptive": 4,
+      "cheapest_fixed": 4,
+      "initial": "ask"
+    },
+    {
+      "question": "sample",
+      "worlds": 10,
+      "resolved": 0,
+      "worst_adaptive": null,
+      "cheapest_fixed": null,
+      "initial": "unobservable"
+    },
+    {
+      "question": "possible",
+      "worlds": 10,
+      "resolved": 10,
+      "worst_adaptive": 0,
+      "cheapest_fixed": 0,
+      "initial": "true"
+    }
+  ]
+}
