@@ -1,0 +1,29 @@
+#!/bin/sh
+# Check the four sibling checkouts without installing dependencies.
+set -eu
+cd "$(dirname "$0")"
+here=$PWD
+export PYTHONPATH="$here:$here/../rift:$here/../parallax:$here/../strata${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHON="${PYTHON:-python3}"
+for name in rift parallax strata abyss; do
+    echo "Testing $name"
+    (cd "../$name" && "$PYTHON" -m unittest discover -q)
+done
+(cd ../strata && "$PYTHON" -m doctest README.md)
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/view.html" "$tmp/results" "$tmp/scenario"; rmdir "$tmp"' EXIT
+(cd ../rift && "$PYTHON" -m benchmarks.scaling > "$tmp/results" && diff benchmarks/scaling.json "$tmp/results")
+(cd ../parallax && "$PYTHON" -m benchmarks.compare > "$tmp/results" && diff benchmarks/echo.json "$tmp/results")
+"$PYTHON" -m benchmarks.replay > "$tmp/results"
+diff benchmarks/results.json "$tmp/results"
+"$PYTHON" -m abyss.export cases/echo.json cases/twins.json cases/relay.json --out "$tmp/view.html"
+cmp demo/index.html "$tmp/view.html"
+if command -v node >/dev/null; then
+    node tests/session.cjs
+    node tests/workbench.cjs > "$tmp/scenario"
+    diff demo/scenario.json "$tmp/scenario"
+    ./run replay cases/echo.json "$tmp/scenario" > "$tmp/results"
+else
+    echo "Node unavailable. Skipped JS tests."
+fi
+echo "Deterministic reports and offline demo match."

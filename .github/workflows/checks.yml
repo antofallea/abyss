@@ -1,0 +1,46 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: abyss
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/rift
+          ref: 8e40448784b1a6e6f6df001209ce6b4c88621704
+          path: rift
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/parallax
+          ref: c1d68b10617983d43ea2ddbcbd139cc8fc29e829
+          path: parallax
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/strata
+          ref: 08fdb6db22ce4517ac96620b911c509d9471cbde
+          path: strata
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ./rift ./parallax ./strata ./abyss
+      - working-directory: abyss
+        run: |
+          python -m unittest discover -v
+          python -m benchmarks.replay | diff benchmarks/results.json -
+          ./build-demo
+          git diff --exit-code -- demo/index.html
+          node tests/session.cjs
+          node tests/workbench.cjs | diff demo/scenario.json -
+          abyss replay cases/echo.json demo/scenario.json
