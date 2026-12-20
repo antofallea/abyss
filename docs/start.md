@@ -1,10 +1,10 @@
 # ABYSS · Inizia qui
 
-Estrai l’archivio e apri [la demo](abyss/demo/index.html) con un browser.
+Estrai l’archivio e apri [la demo](../demo/index.html) con un browser.
 Non è necessaria una connessione a Internet. Per provare il primo caso scegli
 **No** e poi **Sì** nelle due verifiche suggerite.
 
-- La [guida italiana](abyss/docs/italiano.md) spiega casi, controlli ed esportazione.
+- La [guida italiana](italiano.md) spiega casi, controlli ed esportazione.
 - Le cartelle `rift`, `parallax`, `strata` e `abyss` contengono i sorgenti.
 - La cartella `wheels` contiene i quattro pacchetti per Python 3.11 o successivo.
 - La cartella `history` conserva la cronologia Git di ciascun progetto.

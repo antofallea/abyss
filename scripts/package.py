@@ -47,7 +47,10 @@ def assemble(destination, work):
         for wheel in sorted(work.glob("*.whl")):
             out.write(wheel, prefix + "wheels/" + wheel.name)
         out.writestr(prefix + "repositories.json", json.dumps(manifest, indent=2) + "\n")
-        out.write(HERE / "docs" / "start.md", prefix + "INIZIA-QUI.md")
+        intro = (HERE / "docs" / "start.md").read_text("utf-8")
+        intro = intro.replace("(../demo/", "(abyss/demo/").replace(
+            "(italiano.md)", "(abyss/docs/italiano.md)")
+        out.writestr(prefix + "INIZIA-QUI.md", intro)
 
 
 def main():

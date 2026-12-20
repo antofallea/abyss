@@ -101,3 +101,8 @@ exponential. The planner reports failure when exact search exceeds its limits.
 test suites, compares deterministic reports and checks the viewer scripts
 when Node.js 22 is installed. The CI definition pins the sibling Git revisions
 and assumes those repositories exist under the same owner.
+
+To package local sources, use `python3 scripts/package.py` from four clean
+main checkouts with pip, setuptools 68+ and wheel support. The archive in
+`dist/` contains committed files, full main-branch Git bundles and four wheels.
+See the [archive guide](docs/start.md) for restoration commands.
