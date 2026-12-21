@@ -1,5 +1,18 @@
 # ABYSS
 
+<p align="left">
+  <a href="https://github.com/antofallea/abyss/actions/workflows/checks.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/antofallea/abyss/checks.yml?style=for-the-badge&label=CI&logo=githubactions" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Core_Deps-Zero_(Stdlib)-00c835?style=for-the-badge" alt="Zero Core Dependencies" />
+  <img src="https://img.shields.io/badge/MCP-Stdio_Server-7c3aed?style=for-the-badge" alt="MCP Server" />
+  <a href="demo/index.html">
+    <img src="https://img.shields.io/badge/Offline_Viewer-Standalone_HTML-0284c7?style=for-the-badge&logo=html5&logoColor=white" alt="Offline HTML Viewer" />
+  </a>
+  <img src="https://img.shields.io/badge/Stack-RIFT_%C2%B7_PARALLAX_%C2%B7_STRATA-0ea5e9?style=for-the-badge" alt="RIFT · PARALLAX · STRATA Stack" />
+</p>
+
 **Find the smallest disagreement between two possible answers. Then find out what it would cost to settle the question.**
 
 ABYSS is an offline decision workbench for finite Boolean models. Inspect
